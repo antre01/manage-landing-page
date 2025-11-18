@@ -1,0 +1,13 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Be Vietnam Pro", Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: rgb(255, 255, 255);
+}

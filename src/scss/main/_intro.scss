@@ -1,0 +1,413 @@
+@use "../variables/" as v;
+
+.intro-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: clamp(2rem, 15vw, 11rem);
+
+  @include v.breakpoint(large) {
+    padding-inline: clamp(4rem, 2vw, 6rem);
+  }
+
+  @include v.breakpoint(small) {
+    padding-inline: 0.5rem;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-image: url("/bg-tablet-pattern.svg");
+    background-repeat: no-repeat;
+    background-position: right -170px top -170px;
+    background-size: clamp(490px, 80vw, 810px) auto;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .intro-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-block: 2rem 3rem;
+
+    @include v.breakpoint(small) {
+      padding-block: 0 3rem;
+      padding-inline: 1.5rem;
+    }
+
+    .section-content {
+      max-width: 68.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      @include v.breakpoint(medium) {
+        gap: 2rem;
+      }
+
+      @include v.breakpoint(small) {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .left {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        margin-top: 3.5rem;
+
+        @include v.breakpoint(small) {
+          order: 2;
+          text-align: center;
+          align-items: center;
+          gap: 0.5rem;
+          margin-top: 0;
+        }
+
+        p {
+          max-width: 22rem;
+
+          @include v.breakpoint(small) {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+          }
+        }
+      }
+
+      .right {
+        @include v.breakpoint(small) {
+          order: 1;
+        }
+        img {
+          width: 100%;
+          height: auto;
+        }
+      }
+    }
+  }
+}
+
+.bg-two-wrapper {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-image: url("/bg-tablet-pattern.svg");
+    background-repeat: no-repeat;
+    background-position: left -500px bottom 240px;
+    background-size: clamp(300px, 50vw, 810px) auto;
+    pointer-events: none;
+    z-index: -1;
+
+    @include v.breakpoint(small) {
+      background-position: right -160px bottom 1460px;
+    }
+  }
+
+  .second-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-inline: 11rem;
+    padding-block: 4rem;
+
+    @include v.breakpoint(large) {
+      padding-inline: clamp(4rem, 2vw, 6rem);
+    }
+
+    @include v.breakpoint(small) {
+      padding-inline: 0;
+      padding-block: 3rem 2rem;
+    }
+
+    .section-content {
+      max-width: 68.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      z-index: 2;
+
+      @include v.breakpoint(medium) {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .left {
+        width: 100%;
+
+        @include v.breakpoint(medium) {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding-inline: 2rem;
+          text-align: center;
+        }
+
+        p {
+          max-width: 22rem;
+          margin-top: 1.625rem;
+
+          @include v.breakpoint(medium) {
+            max-width: 100%;
+          }
+
+          @include v.breakpoint(small) {
+            margin-top: 0.75rem;
+          }
+        }
+      }
+
+      .right {
+        width: 100%;
+
+        @include v.breakpoint(medium) {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding-inline: 3rem;
+        }
+
+        @include v.breakpoint(small) {
+          padding-inline: 1rem 0;
+        }
+
+        .features-container {
+          display: flex;
+          flex-direction: column;
+          gap: 2.75rem;
+
+          .feature-el {
+            .label {
+              display: flex;
+              align-items: center;
+              gap: 1rem;
+
+              @include v.breakpoint(medium) {
+                margin-bottom: 1.5rem;
+              }
+
+              @include v.breakpoint(small) {
+                background-color: var(--Whiteish-Orange);
+                border-radius: 3.45rem 0 0 3.45rem;
+              }
+
+              .number {
+                font-size: 1rem;
+                font-weight: 500;
+                color: white;
+                background-color: var(--Orange);
+                padding: 0.625rem 1.5rem;
+                border-radius: 3.45rem;
+              }
+            }
+
+            article {
+              display: flex;
+              flex-direction: column;
+              gap: 1.25rem;
+              margin-top: 0.875rem;
+              margin-left: 5.25rem;
+              padding-right: 0.5rem;
+
+              @include v.breakpoint(small) {
+                margin-left: 0;
+                padding-right: 1rem;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .third-section {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    padding-block: 4rem 10rem;
+
+    @include v.breakpoint(small) {
+      padding-inline: 1rem;
+      padding-block: 3rem;
+    }
+
+    .section-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3rem;
+
+      @include v.breakpoint(small) {
+        text-align: center;
+      }
+
+      .testimonials-container {
+        width: 100%;
+        max-width: 68.75rem;
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 2rem;
+        overflow: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-snap-align: center;
+        scroll-behavior: smooth;
+        padding-block: 4rem 0;
+
+        @include v.breakpoint(large) {
+          max-width: 54em;
+        }
+
+        @include v.breakpoint(medium) {
+          max-width: 36em;
+        }
+
+        &::-webkit-scrollbar {
+          height: 8px;
+
+          @include v.breakpoint(medium) {
+            height: 0;
+          }
+        }
+
+        &::-webkit-scrollbar-track {
+          background: rgba(0, 0, 0, 0.1);
+          border-radius: 3.45rem;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background-color: rgba(0, 0, 0, 0.1);
+          border-radius: 3.45rem;
+          cursor: pointer;
+          transition: all 0.3s ease-in-out;
+
+          &:hover {
+            background-color: rgba(0, 0, 0, 0.25);
+          }
+        }
+
+        .testimonial-card {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          background: var(--Whiteish-Gray);
+          padding-block: 3.75rem 3rem;
+          padding-inline: 3rem;
+          margin-bottom: 0.5rem;
+
+          @include v.breakpoint(small) {
+            padding-inline: 1rem;
+            min-width: 327px;
+          }
+
+          img {
+            position: absolute;
+            top: -2rem;
+            height: 4rem;
+          }
+
+          h3 {
+            margin-bottom: 1.125rem;
+          }
+
+          p {
+            min-width: 463px;
+
+            @include v.breakpoint(small) {
+              min-width: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.fourth-section {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: var(--Orange);
+  padding-block: 3.5rem;
+
+  @include v.breakpoint(large) {
+    padding-inline: clamp(4rem, 2vw, 6rem);
+  }
+
+  @include v.breakpoint(small) {
+    padding-block: 5rem;
+    padding-inline: 2rem;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-image: url("/bg-simplify-section-desktop.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: right -230px top -140px;
+    pointer-events: none;
+  }
+
+  .section-content {
+    width: 100%;
+    max-width: 68.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @include v.breakpoint(large) {
+      gap: 3rem;
+    }
+
+    @include v.breakpoint(small) {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    h2 {
+      max-width: 30rem;
+      color: white;
+    }
+
+    button {
+      color: var(--Orange);
+      background: white;
+
+      @include v.breakpoint(large) {
+        min-width: max-content;
+      }
+
+      &:hover {
+        color: hsla(12, 88%, 59%, 0.75);
+      }
+    }
+  }
+}
